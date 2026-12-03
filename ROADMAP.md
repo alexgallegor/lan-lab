@@ -22,3 +22,6 @@
 | Regla normativa o baremo inaplicable al centro | Registrar fuente, edición y condiciones; aprobar perfiles de producto y baremos. | Antes de puntuar esa regla |
 
 **Revisión pendiente.** Confirmar tipo de clavija y keystone, capacidades del tester y si los pesos de P01–P08 reflejan la práctica del módulo. La arquitectura propuesta admite cambiar estos perfiles sin modificar el plano.
+
+## Avance de fase 1
+Banco RJ45 disponible para revisión. Verificados siete casos de prueba de Node y el recorrido de montaje, diagnóstico y recuperación con Playwright en Chrome. Pendientes del cierre de fase: cortocircuitos, fallos compuestos y suite Vitest.

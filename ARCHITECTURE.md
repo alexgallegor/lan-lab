@@ -36,3 +36,6 @@ Importar en memoria, validar versión y tamaño, migrar secuencialmente una copi
 Plano en milímetros, origen superior izquierdo, giro en grados y transformación única mundo/pantalla. Ajustar al punto próximo de la canaleta o a la cuadrícula según la herramienta; resaltar el destino antes de confirmar. El zoom mantiene el punto bajo el cursor. Tabulador abre un inventario DOM equivalente al lienzo; el inspector permite mover por coordenadas, elegir puerto y conectar sin arrastre.
 
 El rack visualiza huecos U y ocupación frontal. El detalle muestra puertos del objeto seleccionado y sus referencias. El banco amplía el extremo, con numeración de pines, orientación y patrones de hilo. Diagnóstico muestra únicamente las lecturas del perfil elegido. En pantallas estrechas catálogo e inspector se alternan sobre el plano; eventos se expanden a petición. El boceto corresponde a un instante de P06.
+
+## Banco de revisión
+Las transiciones puras de src/application/banco.ts operan sobre instantáneas de dos clavijas. El adaptador de IndexedDB guarda la sesión y comprueba su revisión en la misma transacción. Las sondas y el patrón de consulta pertenecen a la vista. La última lectura conserva el perfil y la revisión física medidos.

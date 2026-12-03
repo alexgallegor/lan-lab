@@ -1,0 +1,403 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  background: #f3f5ef;
+  color: #18342e;
+  font:
+    15px/1.45 "Segoe UI",
+    Arial,
+    sans-serif;
+}
+header {
+  height: 64px;
+  background: #153b34;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  padding: 0 4vw;
+  gap: 24px;
+}
+.marca {
+  font-size: 23px;
+  font-weight: 750;
+  letter-spacing: -0.7px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo {
+  border: 1px solid #b6d2a9;
+  padding: 0 5px;
+  border-radius: 4px;
+  color: #cae2ad;
+}
+.submarca {
+  border-left: 1px solid #688177;
+  padding-left: 22px;
+  color: #d0dfd5;
+}
+.guardado {
+  margin-left: auto;
+  font-size: 13px;
+  color: #d4e5cf;
+}
+main {
+  max-width: 1530px;
+  margin: auto;
+  padding: 28px 4vw;
+}
+.titulo,
+.cab,
+.fila,
+.accion,
+.rotulo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.titulo {
+  margin-bottom: 24px;
+}
+.kicker,
+.micro,
+.rotulo {
+  font:
+    600 11px/1.5 Consolas,
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 1.6px;
+}
+.kicker {
+  color: #376b55;
+  margin: 0 0 3px;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(28px, 3vw, 42px);
+  line-height: 1.18;
+  letter-spacing: -1.6px;
+}
+h2 {
+  font-size: 19px;
+  letter-spacing: -0.55px;
+}
+h3 {
+  font-size: 16px;
+}
+.entradilla,
+small {
+  color: #52655e;
+}
+.entradilla {
+  margin-top: 7px;
+}
+.paneles {
+  display: grid;
+  grid-template-columns: minmax(0, 2.25fr) minmax(295px, 1fr);
+  align-items: start;
+  gap: 18px;
+}
+.montaje,
+aside,
+.registro {
+  border: 1px solid #c9d4c9;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.cab {
+  min-height: 63px;
+  padding: 12px 20px;
+  border-bottom: 1px solid #d6dfd5;
+}
+.historial,
+.selector,
+.tomas {
+  display: flex;
+  gap: 5px;
+}
+button,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  border: 1px solid #becdc2;
+  border-radius: 6px;
+  cursor: pointer;
+  background: white;
+  padding: 7px 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+button:hover:enabled {
+  background: #e8f0e2;
+}
+button:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+button:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #d88733;
+  outline-offset: 2px;
+}
+button[aria-pressed="true"] {
+  background: #e0edd7;
+  border-color: #76a186;
+}
+.banco {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.3fr) minmax(170px, 0.8fr);
+  border-bottom: 1px solid #d6dfd5;
+}
+.dibujo {
+  background-color: #eaf0e8;
+  background-image: radial-gradient(#bacabc 0.8px, transparent 1px);
+  background-size: 12px 12px;
+  text-align: center;
+  padding: 12px 16px;
+}
+.rotulo {
+  color: #425e51;
+}
+.rotulo span {
+  font:
+    12px "Segoe UI",
+    sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.pieza {
+  width: 100%;
+  height: 166px;
+  display: block;
+}
+.piepieza strong,
+.piepieza small {
+  display: block;
+  font-size: 12px;
+}
+.referencia {
+  padding: 12px 18px;
+  background: #fafbf7;
+  border-left: 1px solid #d6dfd5;
+}
+.referencia label,
+.instrumento > label {
+  font-weight: 650;
+  font-size: 13px;
+}
+.referencia select {
+  margin-left: 8px;
+  width: auto;
+  font-size: 12px;
+  padding: 3px;
+}
+.referencia ol {
+  margin: 7px 0 0;
+  padding: 0;
+}
+.referencia li,
+.pines label > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.referencia li {
+  font-size: 13px;
+  line-height: 1.62;
+}
+.referencia b {
+  font:
+    12px Consolas,
+    monospace;
+  color: #60746a;
+}
+.muestra {
+  display: inline-block;
+  width: 19px;
+  height: 7px;
+  border-radius: 4px;
+  border: 1px solid #0003;
+}
+.cablear,
+.instrumento {
+  padding: 16px 20px;
+}
+.fila span {
+  color: #516c5e;
+  font-size: 12px;
+}
+.pines {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+.pines label > span {
+  font-size: 12px;
+  color: #4b6158;
+  margin-bottom: 3px;
+}
+select {
+  border: 1px solid #c2cec3;
+  border-radius: 5px;
+  padding: 6px;
+  background: white;
+  width: 100%;
+  font-size: 13px;
+  min-height: 32px;
+}
+.accion {
+  border-top: 1px solid #e4e9e1;
+  padding-top: 10px;
+}
+.accion small {
+  max-width: 60%;
+  font-size: 12px;
+}
+.primario {
+  background: #246348;
+  color: white;
+  border: 1px solid #22573f;
+}
+.primario:hover:enabled {
+  background: #164a34;
+}
+small {
+  font-size: 13px;
+}
+.instrumento > select {
+  margin: 6px 0 12px;
+}
+.tomas button {
+  flex: 1;
+  background: #f7f9f4;
+}
+.tomas small {
+  display: block;
+  font-weight: 400;
+  font-size: 12px;
+}
+.medir {
+  width: 100%;
+  margin: 12px 0;
+}
+.pantalla {
+  background: #183c34;
+  color: #dfebcf;
+  border-radius: 7px;
+  padding: 14px 14px 16px;
+  margin: 0 0 11px;
+}
+.micro {
+  color: #b4cfb5;
+}
+.pantalla h3 {
+  margin: 2px 0 12px;
+}
+.mapa > div {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  text-align: center;
+  gap: 2px;
+  font:
+    14px/1.7 Consolas,
+    monospace;
+}
+.mapa span {
+  background: #ffffff0b;
+}
+.pantalla p {
+  font-size: 13px;
+  margin-top: 8px;
+}
+.registro {
+  margin-top: 16px;
+  padding: 12px 18px;
+}
+.registro summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.registro summary span {
+  font-size: 12px;
+  margin-left: 6px;
+  color: #4e6d5f;
+}
+.registro ol {
+  max-height: 200px;
+  overflow: auto;
+  font-size: 13px;
+}
+@media (max-width: 1050px) {
+  main {
+    padding: 20px;
+  }
+  .paneles {
+    gap: 12px;
+  }
+  .cab,
+  .cablear,
+  .instrumento {
+    padding: 12px;
+  }
+  .referencia {
+    padding: 12px;
+  }
+  .referencia select {
+    margin: 0;
+  }
+  .cab h2 {
+    font-size: 16px;
+  }
+}
+@media (max-width: 800px) {
+  .paneles {
+    grid-template-columns: 1fr;
+  }
+  .titulo {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .submarca {
+    display: none;
+  }
+}
+@media (max-width: 510px) {
+  .banco {
+    grid-template-columns: 1fr;
+  }
+  .referencia {
+    border-left: 0;
+  }
+  .referencia ol {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .pines {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cab {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  main {
+    padding: 14px;
+  }
+  .accion small {
+    max-width: 52%;
+  }
+  .guardado {
+    font-size: 11px;
+  }
+}

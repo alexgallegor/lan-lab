@@ -6,3 +6,6 @@
 
 ## Fase 1 en desarrollo
 Modelo de ocho conductores y consulta de un tramo con dos perfiles de instrumento. Seis pruebas de regresión ejecutables con Node 24.
+
+## Banco de revisión 0.1.0
+Montaje, sustitución y crimpado de dos clavijas, dos perfiles de medida, historial, copia JSON y persistencia IndexedDB. Se incluye un generador de HTML autónomo.

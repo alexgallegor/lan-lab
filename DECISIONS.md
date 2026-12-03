@@ -18,3 +18,5 @@ Se propone un conector modular 8P8C convencional y un keystone de impacto con le
 El 03/12/2026 se aprueba la arquitectura y el inicio de la fase 1 en rama independiente. Se prevé una vista 3D futura con puertos orientados respecto de la pieza. GitHub Pages alojará las versiones aprobadas.
 
 Para la primera comprobación del núcleo se usa el ejecutor integrado de Node 24. Las suites de integración de Vitest y Playwright se incorporarán con el banco interactivo.
+
+El banco de revisión usa React, TypeScript estricto, Vite, Zod e IndexedDB. Su sesión cabe en el controlador React del banco; la integración con Zustand se reserva para el estado compartido con otras vistas. La entrega HTML autónoma se genera desde la compilación de Vite.

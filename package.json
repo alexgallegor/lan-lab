@@ -1,11 +1,25 @@
 {
   "name": "lan-lab",
   "private": true,
+  "version": "0.1.0",
   "type": "module",
   "engines": {
     "node": ">=24"
   },
   "scripts": {
-    "test": "node --test tests/unit/cable.test.mjs"
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build --base=./",
+    "test": "node --test tests/unit/*.test.mjs"
+  },
+  "dependencies": {
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "vite": "6.4.6",
+    "typescript": "5.9.3",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0"
   }
 }
