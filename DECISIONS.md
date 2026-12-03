@@ -16,3 +16,5 @@ Se propone un conector modular 8P8C convencional y un keystone de impacto con le
 
 ## Aprobación de fase 0
 El 03/12/2026 se aprueba la arquitectura y el inicio de la fase 1 en rama independiente. Se prevé una vista 3D futura con puertos orientados respecto de la pieza. GitHub Pages alojará las versiones aprobadas.
+
+Para la primera comprobación del núcleo se usa el ejecutor integrado de Node 24. Las suites de integración de Vitest y Playwright se incorporarán con el banco interactivo.

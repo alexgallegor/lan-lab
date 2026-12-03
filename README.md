@@ -10,3 +10,6 @@ El alumnado montará una instalación de cobre desde la mesa del aula hasta el r
 4. Resolver los puntos de revisión de [la hoja de ruta](ROADMAP.md). Registrar los acuerdos en DECISIONS.md y el cambio en CHANGELOG.md.
 
 El primer incremento propuesto será un banco pequeño con un cable y dos extremos. Su prueba decisiva será distinguir lo que ha construido el alumno de lo que puede observar con el instrumento elegido. Plano, rack y prácticas de aula se incorporarán sobre ese mismo modelo.
+
+## Primer incremento de la fase 1
+En Node 24, ejecutar npm test para comprobar el mapa de un cable pasivo con dos clavijas. El perfil de continuidad y el perfil de pares producen lecturas distintas ante un par dividido. Quedan pendientes el banco interactivo y el motor de canal completo.
