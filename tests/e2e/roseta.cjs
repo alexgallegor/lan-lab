@@ -30,6 +30,7 @@ const assert = require("node:assert/strict");
     const orden=esquema==="A"?[2,1,4,5,6,3,8,7]:[7,8,5,4,1,2,3,6];
     let posicion=-1;
     async function seleccionarRanura(pin) {
+      await page.locator('fieldset[aria-label="Terminación IDC"]:not([disabled])').waitFor();
       do {
         await visor.press("ArrowRight");
         posicion=(posicion+1)%8;
