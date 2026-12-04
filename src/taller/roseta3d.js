@@ -67,6 +67,35 @@ function dibujarCanaleta(piezas, fase, montaje) {
   }
 }
 
+
+
+
+function herramientaImpacto(padre, x, y, ladoFilo) {
+  const herramienta = grupo(padre, x, y, 0.78);
+  // 180 × 35 × 18 mm. La punta queda sobre el eje del contacto.
+  const carcasaImpacto = new T.MeshStandardMaterial({ color: "#b7b6ae", roughness: 0.53 });
+  const filoImpacto = new T.MeshStandardMaterial({ color: "#e5bf53", metalness: 0.55, roughness: 0.3 });
+  const escala = 0.022;
+  const mango = grupo(herramienta);
+  mango.scale.setScalar(escala);
+  mango.rotation.z = ladoFilo > 0 ? 0 : Math.PI;
+  caja(mango, 0, 0, 102, 34, 18, 126, carcasaImpacto, 7);
+  caja(mango, 0, 0, 163, 35, 18, 14, carcasaImpacto, 6);
+  caja(mango, 0, 0, 38, 25, 16, 17, carcasaImpacto, 4);
+  for (const lado of [-1, 1]) {
+    caja(mango, lado * 16.8, 0, 100, 0.7, 1, 107, M.oscuro);
+    caja(mango, lado * 3.8, 0, 7, 3.1, 7, 15, M.acero);
+  }
+  caja(mango, 0, 0, 21, 14, 8, 25, M.acero, 1);
+  caja(mango, 3.8, 4.5, 16, 9.5, 2.6, 27, M.oscuro, 1);
+  caja(mango, 7.5, 3.2, 4, 2.1, 4, 7, filoImpacto, 0.4);
+  for (const z of [25, 59, 140, 157]) {
+    const tornillo = new T.Mesh(new T.CylinderGeometry(2.4, 2.4, 0.9, 8), M.acero);
+    tornillo.position.set(0, z===25 ? 5.5 : 9, z);
+    mango.add(tornillo);
+  }
+  return herramienta;
+}
 export function montarRoseta(host, seleccionar) {
   const renderer = new T.WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
@@ -209,42 +238,7 @@ export function montarRoseta(host, seleccionar) {
           );
         }
         if (pin === datos.pin && datos.pelado) {
-          herramienta = grupo(piezas, x, y, 0.78);
-          const cuerpo = caja(
-            herramienta,
-            0,
-            0,
-            0.72,
-            0.47,
-            0.46,
-            1.24,
-            M.azul,
-            0.12,
-          );
-          cuerpo.rotation.z = 0.17;
-          caja(herramienta, 0, 0, 0.12, 0.17, 0.19, 0.36, M.acero);
-          caja(
-            herramienta,
-            (datos.fuera ? lado : -lado) * 0.12,
-            0,
-            -0.075,
-            0.07,
-            0.21,
-            0.18,
-            M.acero,
-          );
-          for (let j = 0; j < 4; j++)
-            caja(
-              herramienta,
-              0,
-              0,
-              0.47 + j * 0.19,
-              0.48,
-              0.48,
-              0.045,
-              M.oscuro,
-              0.08,
-            );
+          herramienta = herramientaImpacto(piezas, x, y, datos.fuera ? lado : -lado);
         }
       }
       tubo(
@@ -261,7 +255,7 @@ export function montarRoseta(host, seleccionar) {
     if (frente !== datos.vista) {
       frente = datos.vista;
       orbit.target.set(0, -0.05, 0.26);
-      camera.position.set(1.7, -2.4, host.clientWidth < 500 ? 10 : 7.3);
+      camera.position.set(4.0, -4.4, host.clientWidth < 500 ? 10 : 7.6);
       orbit.update();
     }
     render();
