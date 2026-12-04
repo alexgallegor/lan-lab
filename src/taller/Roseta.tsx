@@ -101,7 +101,7 @@ export function Roseta() {
         <strong className="ident">LAN LAB</strong>
         <span className="ruta">Laboratorio de redes / Roseta IDC</span>
         <div className="barra-fin">
-          <a href="#">Volver al taller RJ45</a>
+          <a href="#">Volver a LAN LAB</a>
         </div>
       </header>
       <main className="area">

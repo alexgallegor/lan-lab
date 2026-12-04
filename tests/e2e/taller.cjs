@@ -20,6 +20,7 @@ const { pathToFileURL } = require("node:url");
       process.env.TALLER_URL ||
       pathToFileURL(resolve("dist/Banco_RJ45.html")).href;
     await p.goto(url);
+    await p.getByRole("link", { name: "Crimpado RJ45", exact: true }).click();
     await fs.mkdir("test-results", { recursive: true });
     await b("Cortar el cable").waitFor();
     async function foto(etapa) {
