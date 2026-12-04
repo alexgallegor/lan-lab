@@ -12,3 +12,6 @@ Montaje, sustitución y crimpado de dos clavijas, dos perfiles de medida, histor
 
 ## Taller 3D · 4 de diciembre de 2026
 Práctica guiada con la crimpadora azul, seis operaciones, comprobación mediante emisor y remoto, feedback tras el diagnóstico y modo de montaje de los dos extremos.
+
+## Roseta en canaleta UNEX
+P04 añade presentación del marco, preparación de tapas, tendido, terminación IDC, montaje del frontal y comprobación. La canaleta serie 73 de 40 × 90 mm y su acople son una referencia didáctica.

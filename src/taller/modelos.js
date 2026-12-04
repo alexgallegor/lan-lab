@@ -106,7 +106,7 @@ export function tubo(p, puntos, r, m, rayas = false) {
   }
   return mesh(p, geo, m);
 }
-function tinta(p, texto, x, y, z, w, h, fg = "#edf3f0", bg = null) {
+export function tinta(p, texto, x, y, z, w, h, fg = "#edf3f0", bg = null) {
   const c = document.createElement("canvas");
   c.width = 640;
   c.height = 100;
@@ -228,11 +228,19 @@ export function crimpadora(p, apriete = 0) {
     [-0.82, 0.18],
   ];
   placa(g, perfil, -0.2, 0.43, M.negro, [
-    [-0.57, 0.77, 0.68, 0.44],
+    [-0.57, 0.76, 0.68, 0.49],
     [0.26, 0.78, 0.39, 0.39],
     [-0.38, -0.16, 0.65, 0.36],
   ]);
-  caja(g, -0.24, 0.74, 0.18, 0.79, 0.07, 0.17, M.acero);
+  // El rebaje inferior deja paso a la pestaña del conector 8P8C.
+  for (const x of [-0.46, 0]) {
+    caja(g, x, 0.79, 0.15, 0.22, 0.13, 0.23, M.acero);
+  }
+  caja(g, -0.57, 1, 0.19, 0.065, 0.45, 0.17, M.acero);
+  caja(g, 0.11, 1, 0.19, 0.065, 0.45, 0.17, M.acero);
+  const protector = mat("#eec13a", 0.04, 0.48);
+  caja(g, 0.15, -0.85, 0.22, 0.46, 0.12, 0.20, protector);
+  caja(g, 0.34, -0.68, 0.22, 0.08, 0.32, 0.20, protector);
   caja(g, -0.23, 1.23 - apriete * 0.15, 0.16, 0.68, 0.085, 0.2, M.acero);
   for (let i = 0; i < 8; i++)
     caja(
@@ -372,8 +380,9 @@ export function clavija(
     for (let i = 0; i < 4; i++)
       caja(g, x, -0.32 + i * 0.079, 0.13, 0.048, 0.025, 0.09, M.borde, 0.006);
   caja(g, 0, -0.36, 0.18, 0.54, 0.11, 0.08, M.vidrio);
-  const clip = caja(g, 0, -0.12, -0.27, 0.2, 0.63, 0.055, M.borde);
-  clip.rotation.x = -0.3;
+  const clip = caja(g, 0, -0.16, -0.25, 0.18, 0.71, 0.055, M.borde);
+  clip.rotation.x = 0.25;
+  caja(g, 0, 0.22, -0.20, 0.23, 0.14, 0.07, M.borde);
   tubo(
     g,
     [

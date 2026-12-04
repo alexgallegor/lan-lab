@@ -261,12 +261,7 @@ export function Taller() {
           Laboratorio de redes <b>/</b> Taller 3D
         </span>
         <div className="barra-fin">
-          <a
-            href="#banco-2d"
-            onClick={() => setTimeout(() => location.reload(), 0)}
-          >
-            Banco 2D
-          </a>
+          <a href="#">Volver a LAN LAB</a>
           <span role="status">{save}</span>
         </div>
       </header>
@@ -596,7 +591,8 @@ export function Taller() {
                           Ambos extremos siguen T568B y la cubierta está sujeta.
                         </p>
                       )}
-                      {boton("Preparar otra terminación", { tipo: "reparar" })}
+                      {boton("Rehacer la clavija A", { tipo: "reparar", lado: "A" })}
+                      {boton("Rehacer la clavija B", { tipo: "reparar", lado: "B" })}
                     </div>
                   )}
                 </>

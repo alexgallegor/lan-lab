@@ -1,0 +1,18 @@
+.inicio-lan{min-height:100vh;background:#f3f5ef;color:#142f2d;font:16px/1.5 "Segoe UI",sans-serif}
+.inicio-barra{display:flex;align-items:center;gap:1.5rem;background:#142b2e;color:#edf7ef;padding:1rem max(5vw,1.15rem)}
+.inicio-barra strong{font-size:1.45rem;letter-spacing:-.04em}
+.inicio-barra span{font-size:.875rem;color:#c6ddd4}
+.inicio-contenido{box-sizing:border-box;width:min(1180px,100%);margin:auto;padding:clamp(2rem,5vw,4.1rem) max(4vw,1.15rem) 3rem}
+.inicio-contenido h1{font-size:clamp(2.25rem,5.2vw,4.5rem);line-height:1.04;letter-spacing:-.065em;margin:0 0 1.8rem}
+.inicio-practicas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
+.inicio-practica{display:flex;flex-direction:column;overflow:hidden;border:1px solid #cdd9d0;border-radius:.9rem;background:#fff;color:inherit;text-decoration:none;transition:box-shadow .16s,border-color .16s}
+.inicio-practica:hover{box-shadow:0 8px 26px #17372b20;border-color:#51907c}
+.inicio-practica:focus-visible{outline:3px solid #246f5c;outline-offset:4px}
+.inicio-imagen{aspect-ratio:2.05;overflow:hidden;background:#81948b}
+.inicio-imagen img{width:100%;height:100%;display:block;object-fit:contain}
+.inicio-ficha{display:flex;flex-direction:column;align-items:flex-start;flex:1;padding:1.4rem}
+.inicio-ficha p{margin:0;color:#425d53}
+.inicio-ficha .inicio-tarea{font-weight:650;font-size:.85rem;color:#276551}
+.inicio-ficha h2{margin:.12rem 0 .45rem;font-size:clamp(1.65rem,3vw,2.4rem);line-height:1.12;letter-spacing:-.045em}
+.inicio-abrir{padding-top:1rem;margin-top:auto;display:flex;gap:.45rem;color:#185946;font-weight:700}
+@media(max-width:630px){.inicio-practicas{grid-template-columns:1fr}.inicio-barra{gap:.65rem;flex-wrap:wrap}}

@@ -63,13 +63,13 @@ export type Orden =
         | "borrar"
         | "medir"
         | "funda"
-        | "reparar"
         | "reiniciar"
         | "doble";
     }
   | { tipo: "longitud" | "girar" | "conectar"; n: number }
   | { tipo: "par" | "responder"; valor: string }
-  | { tipo: "hilo"; hilo: Hilo | null };
+  | { tipo: "hilo"; hilo: Hilo | null }
+  | { tipo: "reparar"; lado: Lado };
 export function aplicar(t: Trabajo, o: Orden): Trabajo {
   const p = t[t.lado],
     mod = (v: Partial<Pieza>): Trabajo => ({ ...t, [t.lado]: { ...p, ...v } });
@@ -163,7 +163,8 @@ export function aplicar(t: Trabajo, o: Orden): Trabajo {
       return p.paso === 6 && t.respuesta
         ? {
             ...t,
-            [t.lado]: nueva(),
+            lado: o.lado,
+            [o.lado]: nueva(),
             conexiones: [false, false],
             pin: 0,
             vistos: [],

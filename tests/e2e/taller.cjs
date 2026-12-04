@@ -20,6 +20,7 @@ const { pathToFileURL } = require("node:url");
       process.env.TALLER_URL ||
       pathToFileURL(resolve("dist/Banco_RJ45.html")).href;
     await p.goto(url);
+    await p.getByRole("link", { name: "Crimpado RJ45", exact: true }).click();
     await fs.mkdir("test-results", { recursive: true });
     await b("Cortar el cable").waitFor();
     async function foto(etapa) {
@@ -53,7 +54,10 @@ const { pathToFileURL } = require("node:url");
     await click("Introducir en la mordaza");
     await p.getByRole("alert").filter({ hasText: "hace tope" }).waitFor();
     await click("Girar −90");
+    await foto("alineada");
     await click("Introducir en la mordaza");
+    await b("Cerrar la crimpadora").waitFor();
+    await foto("asentada");
     await click("Cerrar la crimpadora");
     await click("Retirar y llevar");
     await click("Emisor A");
