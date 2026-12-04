@@ -261,10 +261,8 @@ export function Taller() {
           Laboratorio de redes <b>/</b> Taller 3D
         </span>
         <div className="barra-fin">
-          <a
-            href="#banco-2d"
-            onClick={() => setTimeout(() => location.reload(), 0)}
-          >
+          <a href="#roseta">Roseta IDC</a>
+          <a href="#banco-2d">
             Banco 2D
           </a>
           <span role="status">{save}</span>

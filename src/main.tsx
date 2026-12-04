@@ -368,6 +368,11 @@ function Banco() {
     </>
   );
 }
-createRoot(document.getElementById("root")!).render(
-  location.hash === "#banco-2d" ? <Banco /> : <Taller />,
-);
+const root = createRoot(document.getElementById("root")!);
+function mostrarPractica() {
+  const ruta = location.hash;
+  root.render(ruta === "#roseta" ? <Roseta /> : ruta === "#banco-2d" ? <Banco /> : <Taller />);
+}
+window.addEventListener("hashchange", mostrarPractica);
+mostrarPractica();
+import { Roseta } from "./taller/Roseta.tsx";

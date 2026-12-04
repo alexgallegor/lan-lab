@@ -96,6 +96,7 @@ export function montarEscena(host, onAccion) {
     fundaMovil = null,
     salida = null;
   const pintar = () => render.render(scene, camera);
+  const profundidadAsentada = 0.04;
   ctrl.addEventListener("change", pintar);
   function vista() {
     const ratio = Math.max(
@@ -106,6 +107,10 @@ export function montarEscena(host, onAccion) {
     ctrl.target.set(0, 0, 0.12);
     camera.up.set(0, 1, 0);
     camera.position.set(d * 0.2, -d * 0.29, d * 0.94);
+    if ((paso === 4 || paso === 5) && pinza) {
+      ctrl.target.copy(pinza.localToWorld(new T.Vector3(-0.23, 0.83, 0.40)));
+      camera.position.copy(ctrl.target).add(new T.Vector3(d * 0.59, -d * 0.24, d * 0.77));
+    }
     ctrl.update();
     pintar();
   }
@@ -183,11 +188,11 @@ export function montarEscena(host, onAccion) {
       rotante.position.y = 0.12;
       rotante.rotation.z = -0.18;
     } else if (pas === 4 || pas === 5) {
-      dist = pas === 4 ? 9 : 8.7;
+      dist = pas === 4 ? 4.9 : 5.4;
       const soporte = grupo(objetos, 0.48, 0.56, 0);
       soporte.rotation.z = -0.85;
       pinza = crimpadora(soporte, p.cerrado ? 1 : 0);
-      const encaje = grupo(soporte, -0.23, 0.99, p.dentro ? 0.22 : 1.55);
+      const encaje = grupo(soporte, -0.23, 1.01, p.dentro ? profundidadAsentada : 1.43);
       rotante = grupo(encaje);
       rotante.rotation.z = (p.giro * Math.PI) / 180;
       const plug = clavija(rotante, {
@@ -198,7 +203,6 @@ export function montarEscena(host, onAccion) {
         escala: 0.86,
       });
       plug.rotation.x = -Math.PI / 2;
-      if (!p.dentro) encaje.position.x -= 0.8;
       cuchilla = caja(
         soporte,
         -0.23,
@@ -281,14 +285,13 @@ export function montarEscena(host, onAccion) {
   function animar(tipo, fin, par) {
     cancelAnimationFrame(anima);
     const ini = performance.now(),
-      dur = tipo === "crimpar" ? 900 : 550;
+      dur = tipo === "entrar" ? 1300 : tipo === "crimpar" ? 900 : 550;
     const start = rotante?.parent?.position.clone();
     const step = (now) => {
       const k = Math.min(1, (now - ini) / dur),
         s = Math.sin((k * Math.PI) / 2);
       if (tipo === "entrar" && rotante && start) {
-        rotante.parent.position.z = start.z - 1.33 * s;
-        rotante.parent.position.x = start.x + 0.8 * s;
+        rotante.parent.position.z = T.MathUtils.lerp(start.z, profundidadAsentada, s);
       }
       if (tipo === "crimpar" && pinza) {
         const f = Math.sin(Math.PI * k * 0.85);
