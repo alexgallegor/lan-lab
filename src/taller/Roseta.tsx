@@ -37,8 +37,7 @@ export function Roseta() {
   const [contactos, cambiar] = useState<(Contacto | null)[]>(
     Array(8).fill(null),
   );
-  const [pin, seleccionar] = useState(0);
-  const [hilo, elegir] = useState<Hilo | "">("");
+  const [pin, seleccionar] = useState(-1);
   const [fuera, orientar] = useState(true);
   const [lectura, medir] = useState<(number | null)[] | null>(null);
   const [respuesta, responder] = useState("");
@@ -118,8 +117,7 @@ export function Roseta() {
               montar(0);
               pelar(false);
               cambiar(Array(8).fill(null));
-              seleccionar(0);
-              elegir("");
+              seleccionar(-1);
               orientar(true);
               medir(null);
               responder("");
@@ -190,7 +188,7 @@ export function Roseta() {
               <button
                 className="principal"
                 onClick={() => {
-                  if (fase === 2) pelar(true);
+                  if (fase === 2 && !pelado) { pelar(true); return; }
                   avanzar(fase + 1);
                 }}
               >
@@ -198,7 +196,7 @@ export function Roseta() {
                   [
                     "Presentar marco",
                     "Cortar y desbarbar tapas",
-                    "Tender cable y retirar cubierta",
+                    pelado ? "Llevar los hilos al keystone" : "Tender cable y retirar cubierta",
                   ][fase]
                 }
               </button>
@@ -206,58 +204,32 @@ export function Roseta() {
             {fase === 3 && (
               <fieldset disabled={impactando} aria-label="Terminación IDC">
                 <p>
-                  Gira el keystone y busca la marca {esquema} en sus dos caras. Identifica el número de ranura, elige el hilo y asiéntalo con el filo hacia el sobrante.
+                  Gira el keystone, lee la fila {esquema} y pulsa la ranura del modelo. Elige el hilo y asiéntalo con el filo hacia el sobrante. Con el visor enfocado también puedes seleccionar con las flechas.
                 </p>
-                <div className={"idc-etiqueta idc-"+formato}>
-                  {[0,1].map(banco=><section key={banco} aria-label={banco===0 ? "Bancada izquierda" : "Bancada derecha"}>
-                  <small>{banco===0 ? "Izquierda" : "Derecha"} · de arriba abajo en la vista inicial</small>
-                  <div className="idc-bancada">{ranuras.slice(banco*4,banco*4+4).map((i) => (
-                    <button
-                      key={i}
-                      aria-label={`Ranura ${i+1}`}
-                      aria-pressed={i === pin}
-                      onClick={() => {
-                        seleccionar(i);
-                        girar(false);
-                      }}
-                    >
-                      <span className="idc-pin">{i+1}</span>
-                    </button>
-                  ))}</div></section>)}
-                </div>
+                <p className="nota" role="status">{pin<0 ? "Pulsa una ranura del keystone 3D." : `Ranura activa: ${pin+1}`}</p>
                 <label htmlFor="hilo-idc">
-                  Conductor para el contacto {pin + 1}
+                  {pin<0 ? "Conductor" : `Conductor para el contacto ${pin+1}`}
                 </label>
                 <select
                   id="hilo-idc"
-                  value={hilo}
-                  onChange={(e) => elegir(e.target.value as Hilo | "")}
+                  disabled={pin<0 || !!actual || vista}
+                  value={actual?.hilo??""}
+                  onChange={(e) => {
+                    if(e.target.value) actualizar({hilo:e.target.value as Hilo,estado:"colocado"});
+                  }}
                 >
                   <option value="">Selecciona un hilo</option>
                   {[...T568B].sort().map((h) => (
                     <option
                       key={h}
                       value={h!}
-                      disabled={contactos.some((c) => c?.hilo === h)}
+                      disabled={actual?.hilo!==h && contactos.some((c) => c?.hilo === h)}
                     >
                       {nombre(h!)}
                     </option>
                   ))}
                 </select>
                 <div className="secund">
-                  <button
-                    disabled={
-                      !hilo ||
-                      !!actual ||
-                      contactos.some((c) => c?.hilo === hilo)
-                    }
-                    onClick={() => {
-                      if (hilo) actualizar({ hilo, estado: "colocado" });
-                      elegir("");
-                    }}
-                  >
-                    Colocar hilo
-                  </button>
                   <button disabled={!actual} onClick={() => actualizar(null)}>
                     Preparar ese hilo de nuevo
                   </button>

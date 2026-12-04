@@ -24,6 +24,18 @@ const assert = require("node:assert/strict");
     await button("Presentar marco").click();
     await button("Cortar y desbarbar tapas").click();
     await button("Tender cable y retirar cubierta").click();
+    await page.screenshot({path:"test-results/roseta-hilos-preparados.png"});
+    await button("Llevar los hilos al keystone").click();
+    const visor=page.locator("canvas");
+    const orden=esquema==="A"?[2,1,4,5,6,3,8,7]:[7,8,5,4,1,2,3,6];
+    let posicion=-1;
+    async function seleccionarRanura(pin) {
+      do {
+        await visor.press("ArrowRight");
+        posicion=(posicion+1)%8;
+      } while(orden[posicion]!==pin);
+      await page.getByText("Ranura activa: "+pin,{exact:true}).waitFor();
+    }
     await button("Girar a la izquierda").click();
     await page.screenshot({path:"test-results/roseta-etiqueta-izquierda.png"});
     await button("Girar a la derecha").click();
@@ -54,9 +66,8 @@ const assert = require("node:assert/strict");
       [hilos[1],hilos[5]]=[hilos[5],hilos[1]];
     }
     for (const [i, hilo] of hilos.entries()) {
-      await button("Ranura "+(i+1)).click();
+      await seleccionarRanura(i+1);
       await page.locator("#hilo-idc").selectOption(hilo);
-      await button("Colocar hilo").click();
       await button("Asentar y cortar").click();
     }
     await cerrarYMedir();
@@ -64,10 +75,9 @@ const assert = require("node:assert/strict");
     await page.getByText("Lectura bien interpretada").waitFor();
     await page.screenshot({ path: "test-results/roseta.png" });
     await button("Abrir toma para corregir").click();
-    await button("Ranura 8").click();
+    await seleccionarRanura(8);
     await button("Preparar ese hilo de nuevo").click();
     await page.locator("#hilo-idc").selectOption("marrón");
-    await button("Colocar hilo").click();
     await button("Girar cuchilla · filo hacia fuera").click();
     await button("Asentar y cortar").click();
     await cerrarYMedir();

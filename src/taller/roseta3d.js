@@ -10,7 +10,7 @@ const colores = {
   marrón: "#90553a",
 };
 
-function etiquetaLateral(padre, pin, lado, y, formato) {
+function etiquetaLateral(padre, pin, lado, y, formato, activa) {
   const lienzo=document.createElement("canvas");
   lienzo.width=384;
   lienzo.height=192;
@@ -45,6 +45,11 @@ function etiquetaLateral(padre, pin, lado, y, formato) {
   ctx.font="bold 56px sans-serif";
   ctx.fillStyle="#132f2a";
   ctx.fillText(String(pin+1),319,116);
+  if(activa){
+    ctx.strokeStyle="#ffbd37";
+    ctx.lineWidth=17;
+    ctx.strokeRect(4,4,376,184);
+  }
   const textura=new T.CanvasTexture(lienzo);
   textura.colorSpace=T.SRGBColorSpace;
   const etiqueta=new T.Mesh(new T.PlaneGeometry(.54,.39),new T.MeshBasicMaterial({map:textura}));
@@ -52,6 +57,15 @@ function etiquetaLateral(padre, pin, lado, y, formato) {
   etiqueta.rotation.y=lado*Math.PI/2;
   etiqueta.userData.pin=pin;
   padre.add(etiqueta);
+}
+
+function hilosDisponibles(padre, contactos) {
+  for (const [i,hilo] of T568B.entries()) {
+    if(contactos.some(c=>c?.hilo===hilo)) continue;
+    const lateral=(i-3.5)*.24;
+    const metal=new T.MeshStandardMaterial({color:colores[hilo.split("/").at(-1)]});
+    tubo(padre,[[0,-.87,.32],[lateral*.48,-.77,.35],[lateral,-.43,.48],[lateral*1.14,-.27,.53]],.032,metal,hilo.includes("/"));
+  }
 }
 
 function dibujarCanaleta(piezas, fase, montaje) {
@@ -154,6 +168,7 @@ export function montarRoseta(host, seleccionar) {
     "Modelo 3D del módulo RJ45 y la herramienta de impacto",
   );
   renderer.domElement.setAttribute("role", "img");
+  renderer.domElement.tabIndex=0;
   const scene = new T.Scene();
   scene.background = new T.Color("#81948b");
   const luz = new T.DirectionalLight("#fff1da", 3);
@@ -180,13 +195,28 @@ export function montarRoseta(host, seleccionar) {
     inicio;
   let anteriores = [];
   let insercion = 0;
+  let vistaActual;
   function draw(datos) {
+    vistaActual=datos;
     cancelAnimationFrame(insercion);
     const previos = anteriores;
     anteriores = datos.contactos;
     scene.remove(piezas);
     liberar(piezas);
     piezas = grupo(scene);
+    if (datos.fase === 2 && datos.pelado) {
+      herramienta=null;
+      tubo(piezas,[[0,-2,-.08],[0,-1.25,.04],[0,-.86,.32]],.14,M.cubierta);
+      hilosDisponibles(piezas,datos.contactos);
+      if(frente!=="preparado"){
+        frente="preparado";
+        orbit.target.set(0,-.85,.25);
+        camera.position.set(1,-2,5);
+        orbit.update();
+      }
+      render();
+      return;
+    }
     if (datos.fase !== 3) {
       dibujarCanaleta(piezas, datos.fase, datos.montaje);
       herramienta = null;
@@ -217,7 +247,7 @@ export function montarRoseta(host, seleccionar) {
           y = 0.65 - (orden % 4) * 0.43,
           lado = Math.sign(x);
         const contacto = datos.contactos[pin];
-        etiquetaLateral(piezas,pin,lado,y,datos.formato);
+        etiquetaLateral(piezas,pin,lado,y,datos.formato,pin===datos.pin);
         const base = caja(piezas, x, y, 0.09, 0.63, 0.36, 0.15, M.claro);
         rotular(piezas, String(pin+1), x+lado*.42, y, .21, .14, .15, "#102e2a", "#ebefe9").userData.pin=pin;
         base.userData.pin = pin;
@@ -307,6 +337,7 @@ export function montarRoseta(host, seleccionar) {
         0.14,
         M.cubierta,
       );
+      hilosDisponibles(piezas,datos.contactos);
     }
     if (frente !== datos.vista) {
       frente = datos.vista;
@@ -334,7 +365,7 @@ export function montarRoseta(host, seleccionar) {
     inicio = [e.clientX, e.clientY];
   };
   const soltar = (e) => {
-    if (!inicio || Math.hypot(e.clientX - inicio[0], e.clientY - inicio[1]) > 5)
+    if (vistaActual?.fase!==3 || vistaActual.vista || !inicio || Math.hypot(e.clientX - inicio[0], e.clientY - inicio[1]) > 5)
       return;
     const rect = renderer.domElement.getBoundingClientRect();
     const ray = new T.Raycaster();
@@ -352,6 +383,14 @@ export function montarRoseta(host, seleccionar) {
   };
   renderer.domElement.addEventListener("pointerdown", pulsar);
   renderer.domElement.addEventListener("pointerup", soltar);
+  renderer.domElement.addEventListener("keydown", e=>{
+    if(vistaActual?.fase!==3 || vistaActual.vista || !["ArrowLeft","ArrowRight"].includes(e.key))return;
+    e.preventDefault();
+    const {ranuras,pin}=vistaActual;
+    const posicion=ranuras.indexOf(pin);
+    const siguiente=posicion<0 ? 0 : (posicion+(e.key==="ArrowRight"?1:7))%8;
+    seleccionar(ranuras[siguiente]);
+  });
   return {
     draw,
     impactar,
