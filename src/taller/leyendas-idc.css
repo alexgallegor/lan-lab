@@ -1,0 +1,16 @@
+.idc-config{display:grid;grid-template-columns:2fr 1fr;gap:.7rem;margin:1rem 0}
+.idc-config label{display:grid;gap:.3rem}
+.idc-etiqueta{display:grid;gap:.55rem;margin:.75rem 0}
+.idc-etiqueta section{min-width:0}
+.idc-bancada{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.25rem}
+.idc-bancada button{display:grid;grid-template-areas:"pin" "a" "b";gap:.1rem;padding:.24rem;min-width:0}
+.idc-pin{grid-area:pin;font-weight:700}
+.idc-a{grid-area:a}.idc-b{grid-area:b}
+.idc-fila{display:flex;align-items:center;gap:.15rem;font-size:.72rem}
+.idc-muestra{display:block;flex:1;min-width:10px;height:13px;border:1px solid #536963;border-radius:2px}
+.idc-filas .idc-bancada button{grid-template-areas:"a" "pin" "b"}
+.idc-partida .idc-fila .idc-muestra{border-radius:0}
+.idc-partida .idc-bancada button{gap:0}
+.idc-local .idc-bancada button{grid-template-areas:"pin pin" "a b";grid-template-columns:1fr 1fr}
+.idc-local .idc-fila{flex-direction:column}
+.idc-local .idc-muestra{width:100%;flex:auto}

@@ -3,6 +3,7 @@ export function montarRoseta(
   seleccionar: (pin: number) => void,
 ): {
   draw(datos: {
+    ranuras: readonly number[];
     pelado: boolean;
     contactos: ({ hilo: string; estado: string } | null)[];
     pin: number;
@@ -11,6 +12,6 @@ export function montarRoseta(
     fase: number;
     montaje: number;
   }): void;
-  impactar(): void;
+  impactar(terminar: () => void): void;
   dispose(): void;
 };

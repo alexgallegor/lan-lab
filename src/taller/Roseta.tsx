@@ -1,11 +1,22 @@
 import { useEffect, useRef, useState } from "react";
-import { T568B, type Hilo, type Extremo } from "../domain/cable.ts";
+import { T568A, T568B, type Hilo, type Extremo } from "../domain/cable.ts";
 import { comprobarCable } from "../engine/comprobar-cable.ts";
 import { montarRoseta } from "./roseta3d.js";
 import "./taller.css";
 
 type Contacto = { hilo: Hilo; estado: "colocado" | "asentado" | "cortado" };
-const ranuras = [0, 1, 2, 5, 3, 4, 6, 7];
+import { modelosIDC } from "./ranuras-idc.js";
+import "./leyendas-idc.css";
+
+const coloresIDC: Record<string,string> = {
+  naranja:"#e88324", verde:"#24965b", azul:"#257bbc", marrón:"#8b543e",
+};
+function muestra(hilo: Hilo) {
+  const [base] = hilo.split("/").slice(-1);
+  const color = coloresIDC[base];
+  return <i className="idc-muestra" aria-label={hilo} title={hilo} role="img"
+    style={{ background: hilo.includes("/") ? `repeating-linear-gradient(135deg,#fff 0 4px,${color} 4px 8px)` : color }} />;
+}
 const nombre = (h: string) => h.replace("/", " / ");
 const fases = [
   "Presentar marco",
@@ -26,6 +37,10 @@ const instrucciones = [
 
 export function Roseta() {
   const [fase, avanzar] = useState(0);
+  const [modelo, elegirModelo] = useState(0);
+  const [esquema, elegirEsquema] = useState<"A"|"B">("B");
+  const { ranuras, formato } = modelosIDC[modelo];
+  const patron = esquema === "A" ? T568A : T568B;
   const [montaje, montar] = useState(0);
   const [pelado, pelar] = useState(false);
   const [contactos, cambiar] = useState<(Contacto | null)[]>(
@@ -38,13 +53,15 @@ export function Roseta() {
   const [respuesta, responder] = useState("");
   const [vista, girar] = useState(false);
   const [fallo, avisar] = useState(false);
+  const [impactando, bloquear] = useState(false);
+  const golpe = useRef(false);
   const host = useRef<HTMLDivElement>(null);
   const escena = useRef<ReturnType<typeof montarRoseta> | null>(null);
   const actual = contactos[pin];
 
   useEffect(() => {
     try {
-      escena.current = montarRoseta(host.current!, seleccionar);
+      escena.current = montarRoseta(host.current!, i=>{if(!golpe.current) seleccionar(i);});
     } catch {
       avisar(true);
     }
@@ -59,8 +76,9 @@ export function Roseta() {
       vista,
       fase,
       montaje,
+      ranuras,
     });
-  }, [pelado, contactos, pin, fuera, vista, fase, montaje]);
+  }, [pelado, contactos, pin, fuera, vista, fase, montaje, ranuras]);
 
   function actualizar(contacto: Contacto | null) {
     cambiar(contactos.map((c, i) => (i === pin ? contacto : c)));
@@ -73,7 +91,7 @@ export function Roseta() {
     );
     medir(
       comprobarCable(
-        { id: "roseta", a: T568B, b: remoto as unknown as Extremo },
+        { id: "roseta", a: patron, b: remoto as unknown as Extremo },
         "continuidad",
       ).mapa,
     );
@@ -102,6 +120,7 @@ export function Roseta() {
             <h1>Instalar una roseta en canaleta UNEX</h1>
           </div>
           <button
+            disabled={impactando}
             onClick={() => {
               avanzar(0);
               montar(0);
@@ -155,14 +174,22 @@ export function Roseta() {
             <div className="visor-pie">
               <span>Arrastra para girar la vista</span>
               {fase === 3 && (
-                <button onClick={() => girar(!vista)}>
+                <button disabled={impactando} onClick={() => girar(!vista)}>
                   {vista ? "Ver regleta IDC" : "Ver toma frontal"}
                 </button>
               )}
             </div>
           </section>
           <section className="guia">
-            <h2>{fase === 3 ? "Regleta T568B" : fases[fase]}</h2>
+            <h2>{fase === 3 ? `Cableado T568${esquema}` : fases[fase]}</h2>
+            {fase===0 && <div className="idc-config">
+              <label>Modelo de roseta<select value={modelo} onChange={e=>elegirModelo(Number(e.target.value))}>
+                {modelosIDC.map((m,i)=><option key={m.nombre} value={i}>{m.nombre}</option>)}
+              </select></label>
+              <label>Terminación<select value={esquema} onChange={e=>elegirEsquema(e.target.value as "A"|"B")}>
+                <option value="B">T568B</option><option value="A">T568A</option>
+              </select></label>
+            </div>}
             {fase !== 3 && <p>{instrucciones[fase]}</p>}
             {fase < 3 && (
               <button
@@ -182,26 +209,28 @@ export function Roseta() {
               </button>
             )}
             {fase === 3 && (
-              <>
+              <fieldset disabled={impactando} aria-label="Terminación IDC">
                 <p>
-                  Selecciona una ranura, guía el hilo por ella y apoya la
-                  cuchilla de impacto con el filo hacia el sobrante.
+                  Lee la marca {esquema} de cada ranura en la etiqueta de esta roseta. Elige el hilo y asienta el contacto con el filo hacia el sobrante.
                 </p>
-                <div className="hilos">
-                  {ranuras.map((i) => (
+                <div className={"idc-etiqueta idc-"+formato}>
+                  {[0,1].map(banco=><section key={banco} aria-label={banco===0 ? "Bancada izquierda" : "Bancada derecha"}>
+                  <small>{banco===0 ? "Izquierda" : "Derecha"} · de arriba abajo en la vista inicial</small>
+                  <div className="idc-bancada">{ranuras.slice(banco*4,banco*4+4).map((i) => (
                     <button
                       key={i}
+                      aria-label={`Ranura ${i+1}`}
                       aria-pressed={i === pin}
                       onClick={() => {
                         seleccionar(i);
                         girar(false);
                       }}
                     >
-                      <span>
-                        {i + 1} · {nombre(T568B[i]!)}
-                      </span>
+                      <span className="idc-pin">{i+1}</span>
+                      <span className="idc-fila idc-a"><b>A</b>{muestra(T568A[i]!)}</span>
+                      <span className="idc-fila idc-b"><b>B</b>{muestra(T568B[i]!)}</span>
                     </button>
-                  ))}
+                  ))}</div></section>)}
                 </div>
                 <label htmlFor="hilo-idc">
                   Conductor para el contacto {pin + 1}
@@ -212,7 +241,7 @@ export function Roseta() {
                   onChange={(e) => elegir(e.target.value as Hilo | "")}
                 >
                   <option value="">Selecciona un hilo</option>
-                  {T568B.map((h) => (
+                  {[...T568B].sort().map((h) => (
                     <option
                       key={h}
                       value={h!}
@@ -248,12 +277,16 @@ export function Roseta() {
                   disabled={actual?.estado !== "colocado"}
                   onClick={() => {
                     if (actual) {
-                      girar(false);
-                      escena.current?.impactar();
-                      actualizar({
-                        ...actual,
-                        estado: fuera ? "asentado" : "cortado",
-                      });
+                      const terminar=()=>{
+                        actualizar({...actual,estado:fuera ? "asentado" : "cortado"});
+                        golpe.current=false;
+                        bloquear(false);
+                      };
+                      if (escena.current && !vista) {
+                        golpe.current=true;
+                        bloquear(true);
+                        escena.current.impactar(terminar);
+                      } else { girar(false); terminar(); }
                     }
                   }}
                 >
@@ -268,7 +301,7 @@ export function Roseta() {
                 >
                   Pasar al montaje de la toma
                 </button>
-              </>
+              </fieldset>
             )}
             {fase === 4 && (
               <button
@@ -343,10 +376,10 @@ export function Roseta() {
                             ? "el filo cortó el lado útil del hilo."
                             : "falta un hilo asentado en IDC."}
                         </p>
-                      ) : c.hilo !== T568B[i] ? (
+                      ) : c.hilo !== patron[i] ? (
                         <p key={i}>
                           Contacto {i + 1}: compara {nombre(c.hilo)} con la
-                          leyenda {nombre(T568B[i]!)}.
+                          fila {esquema} de la leyenda, {nombre(patron[i]!)}.
                         </p>
                       ) : null,
                     )}

@@ -17,6 +17,10 @@ const assert = require("node:assert/strict");
     const button = (name) => page.getByRole("button", { name, exact: true });
     await page.goto(pathToFileURL(resolve("dist/Banco_RJ45.html")).href);
     await page.getByRole("link", { name: "Roseta IDC" }).click();
+    const esquema = process.env.ESQUEMA === "A" ? "A" : "B";
+    assert.equal(await page.getByLabel("Terminación").inputValue(), "B");
+    await page.getByLabel("Terminación").selectOption(esquema);
+    await page.getByLabel("Modelo de roseta").selectOption(esquema==="A" ? "1" : "2");
     await button("Presentar marco").click();
     await button("Cortar y desbarbar tapas").click();
     await button("Tender cable y retirar cubierta").click();
@@ -41,10 +45,12 @@ const assert = require("node:assert/strict");
       "blanco/marrón",
       "marrón",
     ];
+    if(esquema==="A") {
+      [hilos[0],hilos[2]]=[hilos[2],hilos[0]];
+      [hilos[1],hilos[5]]=[hilos[5],hilos[1]];
+    }
     for (const [i, hilo] of hilos.entries()) {
-      await page
-        .getByRole("button", { name: new RegExp("^" + (i + 1) + " · ") })
-        .click();
+      await button("Ranura "+(i+1)).click();
       await page.locator("#hilo-idc").selectOption(hilo);
       await button("Colocar hilo").click();
       await button("Asentar y cortar").click();
@@ -54,7 +60,7 @@ const assert = require("node:assert/strict");
     await page.getByText("Lectura bien interpretada").waitFor();
     await page.screenshot({ path: "test-results/roseta.png" });
     await button("Abrir toma para corregir").click();
-    await page.getByRole("button", { name: /^8 · / }).click();
+    await button("Ranura 8").click();
     await button("Preparar ese hilo de nuevo").click();
     await page.locator("#hilo-idc").selectOption("marrón");
     await button("Colocar hilo").click();

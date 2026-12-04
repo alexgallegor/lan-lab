@@ -1,8 +1,7 @@
 import * as T from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import { caja, grupo, tubo, liberar, materiales as M } from "./modelos.js";
+import { caja, grupo, tubo, tinta as rotular, liberar, materiales as M } from "./modelos.js";
 
-const ranuras = [0, 1, 2, 5, 3, 4, 6, 7];
 const colores = {
   naranja: "#e47727",
   verde: "#24865a",
@@ -129,7 +128,12 @@ export function montarRoseta(host, seleccionar) {
     frente,
     animacion = 0,
     inicio;
+  let anteriores = [];
+  let insercion = 0;
   function draw(datos) {
+    cancelAnimationFrame(insercion);
+    const previos = anteriores;
+    anteriores = datos.contactos;
     scene.remove(piezas);
     liberar(piezas);
     piezas = grupo(scene);
@@ -151,37 +155,27 @@ export function montarRoseta(host, seleccionar) {
     for (const y of [-1.08, 1.08])
       caja(marco, 0, y, -0.55, 2.45, 0.52, 0.18, M.claro);
     if (datos.vista) {
-      caja(piezas, 0, 0, -0.15, 2.28, 1.75, 0.65, M.claro);
+      caja(piezas, 0, 0, -0.29, 2.28, 1.75, 0.38, M.oscuro);
+      for (const x of [-1, 1]) caja(piezas, x, 0, 0, .28, 1.75, .5, M.oscuro);
+      for (const y of [-.74, .74]) caja(piezas, 0, y, 0, 1.8, .27, .5, M.oscuro);
       caja(piezas, 0, 0, 0.19, 1.78, 1.23, 0.06, M.oscuro);
       caja(piezas, 0, -0.63, 0.19, 0.54, 0.24, 0.06, M.oscuro);
       for (let i = 0; i < 8; i++)
         caja(piezas, (i - 3.5) * 0.177, 0.3, 0.24, 0.082, 0.39, 0.033, M.oro);
       herramienta = null;
     } else {
-      caja(piezas, 0, 0, -0.23, 2.45, 1.86, 0.52, M.panel);
-      for (const [orden, pin] of ranuras.entries()) {
+      caja(piezas, 0, 0, -0.23, 2.45, 1.86, 0.52, M.claro);
+      caja(piezas, 0, .93, -.16, 2.46, .52, .68, M.oscuro);
+      caja(piezas, 0, 1.05, .23, .62, .18, .16, M.oscuro);
+      for (const [orden, pin] of datos.ranuras.entries()) {
         const x = orden < 4 ? -0.8 : 0.8,
           y = 0.65 - (orden % 4) * 0.43,
           lado = Math.sign(x);
         const contacto = datos.contactos[pin];
-        const leyenda = new T.MeshStandardMaterial({
-          color:
-            colores[
-              [
-                "naranja",
-                "naranja",
-                "verde",
-                "verde",
-                "azul",
-                "azul",
-                "marrón",
-                "marrón",
-              ][orden]
-            ],
-        });
         const base = caja(piezas, x, y, 0.09, 0.63, 0.36, 0.15, M.claro);
+        rotular(piezas, String(pin+1), x+lado*.42, y, .21, .14, .15, "#102e2a", "#ebefe9").userData.pin=pin;
         base.userData.pin = pin;
-        caja(piezas, x, y - 0.12, 0.19, 0.5, 0.07, 0.07, leyenda).userData.pin =
+        caja(piezas, x, y - 0.12, 0.19, 0.5, 0.07, 0.07, M.borde).userData.pin =
           pin;
         for (const offset of [-0.068, 0.068])
           caja(
@@ -194,6 +188,8 @@ export function montarRoseta(host, seleccionar) {
             0.12,
             M.acero,
           ).userData.pin = pin;
+        for (const offset of [-.13,.13])
+          caja(piezas,x,y+offset,.23,.50,.075,.22,M.claro).userData.pin=pin;
         if (pin === datos.pin) {
           const resaltado = new T.MeshBasicMaterial({ color: "#f8cd60" });
           caja(
@@ -215,12 +211,14 @@ export function montarRoseta(host, seleccionar) {
           const puntos =
             contacto.estado === "cortado"
               ? [
-                  [0, y - 0.22, 0.42],
+                  [lado*.06, -.86, .32],
+                  [lado*.18, y - 0.22, 0.42],
                   [x * 0.65, y, 0.26],
                   [x * 0.82, y, 0.29],
                 ]
               : [
-                  [0, y - 0.28, 0.38],
+                  [lado*.06, -.86, .32],
+                  [lado*.24, y - 0.28, 0.38],
                   [x * 0.64, y, 0.32],
                   [x, y, z],
                   [
@@ -229,15 +227,27 @@ export function montarRoseta(host, seleccionar) {
                     z,
                   ],
                 ];
-          tubo(
+          const conductor = tubo(
             piezas,
             puntos,
             0.032,
             tinta,
             contacto.hilo.startsWith("blanco"),
           );
+          if (!previos[pin] && contacto.estado==="colocado") {
+            const comienzo=performance.now();
+            const total=conductor.geometry.index.count;
+            conductor.geometry.setDrawRange(0,0);
+            function mostrar(ahora) {
+              const avance=Math.min(1,(ahora-comienzo)/720);
+              conductor.geometry.setDrawRange(0,Math.floor(total*avance/6)*6);
+              render();
+              if(avance<1) insercion=requestAnimationFrame(mostrar);
+            }
+            insercion=requestAnimationFrame(mostrar);
+          }
         }
-        if (pin === datos.pin && datos.pelado) {
+        if (pin === datos.pin && contacto?.estado==="colocado") {
           herramienta = herramientaImpacto(piezas, x, y, datos.fuera ? lado : -lado);
         }
       }
@@ -260,8 +270,9 @@ export function montarRoseta(host, seleccionar) {
     }
     render();
   }
-  function impactar() {
+  function impactar(terminar) {
     cancelAnimationFrame(animacion);
+    if (!herramienta) { terminar(); return; }
     const inicio = performance.now();
     function frame(ahora) {
       if (!herramienta) return;
@@ -269,6 +280,7 @@ export function montarRoseta(host, seleccionar) {
       herramienta.position.z = 0.78 - Math.sin(t * Math.PI) * 0.41;
       render();
       if (t < 1) animacion = requestAnimationFrame(frame);
+      else terminar();
     }
     animacion = requestAnimationFrame(frame);
   }
@@ -299,6 +311,7 @@ export function montarRoseta(host, seleccionar) {
     impactar,
     dispose() {
       cancelAnimationFrame(animacion);
+      cancelAnimationFrame(insercion);
       resize.disconnect();
       orbit.dispose();
       liberar(piezas);

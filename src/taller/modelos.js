@@ -106,7 +106,7 @@ export function tubo(p, puntos, r, m, rayas = false) {
   }
   return mesh(p, geo, m);
 }
-function tinta(p, texto, x, y, z, w, h, fg = "#edf3f0", bg = null) {
+export function tinta(p, texto, x, y, z, w, h, fg = "#edf3f0", bg = null) {
   const c = document.createElement("canvas");
   c.width = 640;
   c.height = 100;
