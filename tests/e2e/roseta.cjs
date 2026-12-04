@@ -24,6 +24,10 @@ const assert = require("node:assert/strict");
     await button("Presentar marco").click();
     await button("Cortar y desbarbar tapas").click();
     await button("Tender cable y retirar cubierta").click();
+    await button("Girar a la izquierda").click();
+    await page.screenshot({path:"test-results/roseta-etiqueta-izquierda.png"});
+    await button("Girar a la derecha").click();
+    await page.screenshot({path:"test-results/roseta-etiqueta-derecha.png"});
     async function cerrarYMedir() {
       for (const accion of [
         "Pasar al montaje de la toma",

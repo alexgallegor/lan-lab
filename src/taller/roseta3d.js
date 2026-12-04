@@ -1,6 +1,7 @@
 import * as T from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { caja, grupo, tubo, tinta as rotular, liberar, materiales as M } from "./modelos.js";
+import { T568A, T568B } from "../domain/cable.ts";
 
 const colores = {
   naranja: "#e47727",
@@ -8,6 +9,50 @@ const colores = {
   azul: "#257ac0",
   marrón: "#90553a",
 };
+
+function etiquetaLateral(padre, pin, lado, y, formato) {
+  const lienzo=document.createElement("canvas");
+  lienzo.width=384;
+  lienzo.height=192;
+  const ctx=lienzo.getContext("2d");
+  ctx.fillStyle="#f6f5ee";
+  ctx.fillRect(0,0,384,192);
+  for (const [indice, patron] of [T568A,T568B].entries()) {
+    const hilo=patron[pin];
+    const fila=formato!=="local";
+    const x=fila?54:indice*148+4;
+    const partida=formato==="partida";
+    const alto=partida?88:fila?68:156;
+    const yy=partida?indice*88+8:fila?indice*100+6:8;
+    ctx.fillStyle=colores[hilo.split("/").at(-1)];
+    ctx.fillRect(x,yy,fila?250:137,alto);
+    if(hilo.includes("/")){
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(x,yy,fila?250:137,alto);
+      ctx.clip();
+      ctx.strokeStyle="#fff";
+      ctx.lineWidth=15;
+      for(let i=-alto;i<250;i+=33){
+        ctx.beginPath();ctx.moveTo(x+i,yy+alto);ctx.lineTo(x+i+alto,yy);ctx.stroke();
+      }
+      ctx.restore();
+    }
+    ctx.font="bold 44px sans-serif";
+    ctx.fillStyle="#132f2a";
+    ctx.fillText(indice===0?"A":"B",fila?9:x+8,fila?yy+56:184);
+  }
+  ctx.font="bold 56px sans-serif";
+  ctx.fillStyle="#132f2a";
+  ctx.fillText(String(pin+1),319,116);
+  const textura=new T.CanvasTexture(lienzo);
+  textura.colorSpace=T.SRGBColorSpace;
+  const etiqueta=new T.Mesh(new T.PlaneGeometry(.54,.39),new T.MeshBasicMaterial({map:textura}));
+  etiqueta.position.set(lado*1.231,y,-.19);
+  etiqueta.rotation.y=lado*Math.PI/2;
+  etiqueta.userData.pin=pin;
+  padre.add(etiqueta);
+}
 
 function dibujarCanaleta(piezas, fase, montaje) {
   const longitud = 7.4;
@@ -59,9 +104,14 @@ function dibujarCanaleta(piezas, fase, montaje) {
           0.025,
           M.oro,
         );
-    } else if (montaje === 1) {
-      for (const x of [-0.4, 0.4])
-        caja(marco, x, 0.13, 0.29, 0.45, 0.62, 0.22, M.claro);
+    } else if (fase === 4) {
+      caja(marco, 0, 0, 0, 2.03, 1.57, 0.14, M.claro);
+      caja(marco, -.46, 0, .10, .65, .49, .05, M.oscuro);
+      const keystone=grupo(piezas,-.46,0,.98);
+      caja(keystone,0,0,0,.63,.48,.60,M.oscuro);
+      caja(keystone,0,0,.34,.58,.40,.22,M.claro);
+      if(montaje===1) for(const x of [-.16,.16])
+        caja(keystone,x,0,.50,.23,.38,.12,M.claro);
     }
   }
 }
@@ -149,11 +199,6 @@ export function montarRoseta(host, seleccionar) {
       render();
       return;
     }
-    const marco = grupo(piezas);
-    for (const x of [-1.4, 1.4])
-      caja(marco, x, 0, -0.55, 0.65, 2.7, 0.18, M.claro);
-    for (const y of [-1.08, 1.08])
-      caja(marco, 0, y, -0.55, 2.45, 0.52, 0.18, M.claro);
     if (datos.vista) {
       caja(piezas, 0, 0, -0.29, 2.28, 1.75, 0.38, M.oscuro);
       for (const x of [-1, 1]) caja(piezas, x, 0, 0, .28, 1.75, .5, M.oscuro);
@@ -172,6 +217,7 @@ export function montarRoseta(host, seleccionar) {
           y = 0.65 - (orden % 4) * 0.43,
           lado = Math.sign(x);
         const contacto = datos.contactos[pin];
+        etiquetaLateral(piezas,pin,lado,y,datos.formato);
         const base = caja(piezas, x, y, 0.09, 0.63, 0.36, 0.15, M.claro);
         rotular(piezas, String(pin+1), x+lado*.42, y, .21, .14, .15, "#102e2a", "#ebefe9").userData.pin=pin;
         base.userData.pin = pin;
@@ -309,6 +355,12 @@ export function montarRoseta(host, seleccionar) {
   return {
     draw,
     impactar,
+    verLateral(lado) {
+      orbit.target.set(0,0,-.08);
+      camera.position.set(lado*4.4,-.3,1.15);
+      orbit.update();
+      render();
+    },
     dispose() {
       cancelAnimationFrame(animacion);
       cancelAnimationFrame(insercion);

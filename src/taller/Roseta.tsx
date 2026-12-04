@@ -8,15 +8,6 @@ type Contacto = { hilo: Hilo; estado: "colocado" | "asentado" | "cortado" };
 import { modelosIDC } from "./ranuras-idc.js";
 import "./leyendas-idc.css";
 
-const coloresIDC: Record<string,string> = {
-  naranja:"#e88324", verde:"#24965b", azul:"#257bbc", marrón:"#8b543e",
-};
-function muestra(hilo: Hilo) {
-  const [base] = hilo.split("/").slice(-1);
-  const color = coloresIDC[base];
-  return <i className="idc-muestra" aria-label={hilo} title={hilo} role="img"
-    style={{ background: hilo.includes("/") ? `repeating-linear-gradient(135deg,#fff 0 4px,${color} 4px 8px)` : color }} />;
-}
 const nombre = (h: string) => h.replace("/", " / ");
 const fases = [
   "Presentar marco",
@@ -77,8 +68,9 @@ export function Roseta() {
       fase,
       montaje,
       ranuras,
+      formato,
     });
-  }, [pelado, contactos, pin, fuera, vista, fase, montaje, ranuras]);
+  }, [pelado, contactos, pin, fuera, vista, fase, montaje, ranuras, formato]);
 
   function actualizar(contacto: Contacto | null) {
     cambiar(contactos.map((c, i) => (i === pin ? contacto : c)));
@@ -152,7 +144,7 @@ export function Roseta() {
           <section className="visor">
             <div className="visor-cab">
               {fase === 3
-                ? "Módulo 8P8C · IDC 110"
+                ? "Keystone hembra · en el banco"
                 : "Canaleta UNEX · serie 73"}{" "}
               <b>
                 {fase === 3
@@ -166,18 +158,21 @@ export function Roseta() {
               <div className="canvas" ref={host} />
               {fallo && (
                 <p className="aviso3">
-                  WebGL no está disponible. Puedes practicar con la regleta
-                  numerada.
+                  WebGL no está disponible. Abre el taller en un navegador con aceleración gráfica para leer las etiquetas del keystone.
                 </p>
               )}
             </div>
             <div className="visor-pie">
               <span>Arrastra para girar la vista</span>
-              {fase === 3 && (
+              {fase === 3 && <div className="secund">
                 <button disabled={impactando} onClick={() => girar(!vista)}>
                   {vista ? "Ver regleta IDC" : "Ver toma frontal"}
                 </button>
-              )}
+                {!vista && <>
+                  <button disabled={impactando} onClick={()=>escena.current?.verLateral(-1)}>Girar a la izquierda</button>
+                  <button disabled={impactando} onClick={()=>escena.current?.verLateral(1)}>Girar a la derecha</button>
+                </>}
+              </div>}
             </div>
           </section>
           <section className="guia">
@@ -211,7 +206,7 @@ export function Roseta() {
             {fase === 3 && (
               <fieldset disabled={impactando} aria-label="Terminación IDC">
                 <p>
-                  Lee la marca {esquema} de cada ranura en la etiqueta de esta roseta. Elige el hilo y asienta el contacto con el filo hacia el sobrante.
+                  Gira el keystone y busca la marca {esquema} en sus dos caras. Identifica el número de ranura, elige el hilo y asiéntalo con el filo hacia el sobrante.
                 </p>
                 <div className={"idc-etiqueta idc-"+formato}>
                   {[0,1].map(banco=><section key={banco} aria-label={banco===0 ? "Bancada izquierda" : "Bancada derecha"}>
@@ -227,8 +222,6 @@ export function Roseta() {
                       }}
                     >
                       <span className="idc-pin">{i+1}</span>
-                      <span className="idc-fila idc-a"><b>A</b>{muestra(T568A[i]!)}</span>
-                      <span className="idc-fila idc-b"><b>B</b>{muestra(T568B[i]!)}</span>
                     </button>
                   ))}</div></section>)}
                 </div>
