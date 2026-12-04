@@ -596,7 +596,8 @@ export function Taller() {
                           Ambos extremos siguen T568B y la cubierta está sujeta.
                         </p>
                       )}
-                      {boton("Preparar otra terminación", { tipo: "reparar" })}
+                      {boton("Rehacer la clavija A", { tipo: "reparar", lado: "A" })}
+                      {boton("Rehacer la clavija B", { tipo: "reparar", lado: "B" })}
                     </div>
                   )}
                 </>
