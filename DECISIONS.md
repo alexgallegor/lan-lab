@@ -20,3 +20,6 @@ El 03/12/2026 se aprueba la arquitectura y el inicio de la fase 1 en rama indepe
 Para la primera comprobación del núcleo se usa el ejecutor integrado de Node 24. Las suites de integración de Vitest y Playwright se incorporarán con el banco interactivo.
 
 El banco de revisión usa React, TypeScript estricto, Vite, Zod e IndexedDB. Su sesión cabe en el controlador React del banco; la integración con Zustand se reserva para el estado compartido con otras vistas. La entrega HTML autónoma se genera desde la compilación de Vite.
+
+## Taller 3D de terminación pasante
+Se añade Three.js al banco para representar pares helicoidales, clavija transparente, crimpadora articulada y emisor/remoto. Los modelos propios toman como referencia la Platinum Tools EZ-RJPRO HD 100054C azul y su clavija pasante EZ-RJ45 Cat 6+ 100010C y el TC-NT2. La interacción prioriza el gesto, admite errores de montaje y reserva el diagnóstico para después de la lectura. Se conserva el banco de análisis anterior.

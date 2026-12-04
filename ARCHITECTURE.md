@@ -39,3 +39,6 @@ El rack visualiza huecos U y ocupación frontal. El detalle muestra puertos del 
 
 ## Banco de revisión
 Las transiciones puras de src/application/banco.ts operan sobre instantáneas de dos clavijas. El adaptador de IndexedDB guarda la sesión y comprueba su revisión en la misma transacción. Las sondas y el patrón de consulta pertenecen a la vista. La última lectura conserva el perfil y la revisión física medidos.
+
+## Taller 3D
+La secuencia y el diagnóstico están en src/taller/proceso.ts. La escena Three.js genera geometría propia, recibe el estado y devuelve acciones al controlador React. El taller guarda su historial en IndexedDB separado del banco 2D.

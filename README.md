@@ -1,8 +1,14 @@
-# LAN LAB · Banco de trabajo RJ45
+# LAN LAB · Taller 3D de terminación RJ45 pasante
 
 Versión de revisión de la rama `banco-rj45`. El banco permite cablear dos clavijas, crimparlas, medir el cable con dos perfiles y recuperar el montaje en el navegador. El botón Exportar descarga la sesión en JSON.
 
-## Probar el banco
+## Taller 3D
+
+La vista inicial reproduce las seis operaciones de terminación con una crimpadora azul basada en la Platinum Tools EZ-RJPRO HD y una clavija pasante Cat 6+. Arrastra el fondo para inspeccionar la escena. La clavija puede girarse sobre su eje y el cierre de los mangos se puede accionar por arrastre, deslizador o botón. En el tester se conectan por separado el emisor y el remoto. El alumno interpreta primero los LED y después recibe información sobre el mapa y la sujeción de la cubierta.
+
+El extremo B viene terminado para una primera práctica corta. Activa «Montar también el extremo B» antes de cortar si quieres fabricar el latiguillo completo. El enlace Banco 2D abre la versión anterior.
+
+## Compilación y banco 2D
 
 Con Node 24, ejecutar `npm ci`, `npm run build` y `node scripts/portable.mjs`. Abrir `dist/Banco_RJ45.html` en Chrome o Edge. El archivo incluye la aplicación y sus recursos. Para desarrollar con Vite, ejecutar `npm run dev`.
 

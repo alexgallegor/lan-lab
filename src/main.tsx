@@ -1,3 +1,4 @@
+import { Taller } from "./taller/Taller.tsx";
 import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { T568A, T568B, type Hilo } from "./domain/cable.ts";
@@ -367,4 +368,6 @@ function Banco() {
     </>
   );
 }
-createRoot(document.getElementById("root")!).render(<Banco />);
+createRoot(document.getElementById("root")!).render(
+  location.hash === "#banco-2d" ? <Banco /> : <Taller />,
+);

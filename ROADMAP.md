@@ -25,3 +25,5 @@
 
 ## Avance de fase 1
 Banco RJ45 disponible para revisión. Verificados siete casos de prueba de Node y el recorrido de montaje, diagnóstico y recuperación con Playwright en Chrome. Pendientes del cierre de fase: cortocircuitos, fallos compuestos y suite Vitest.
+
+El taller de terminación pasante dispone de un recorrido 3D para revisión docente. Queda pendiente el contraste de la geometría con la herramienta física.

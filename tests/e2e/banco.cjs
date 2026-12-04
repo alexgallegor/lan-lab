@@ -16,7 +16,7 @@ const { pathToFileURL } = require("node:url");
     page.on("pageerror", (e) => errores.push(e.message));
     await page.goto(
       process.env.BANCO_URL ||
-        pathToFileURL(resolve("dist/Banco_RJ45.html")).href,
+        pathToFileURL(resolve("dist/Banco_RJ45.html")).href + "#banco-2d",
     );
     const boton = (name) => page.getByRole("button", { name, exact: true });
     const patron = [

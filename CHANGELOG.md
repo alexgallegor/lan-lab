@@ -9,3 +9,6 @@ Modelo de ocho conductores y consulta de un tramo con dos perfiles de instrument
 
 ## Banco de revisión 0.1.0
 Montaje, sustitución y crimpado de dos clavijas, dos perfiles de medida, historial, copia JSON y persistencia IndexedDB. Se incluye un generador de HTML autónomo.
+
+## Taller 3D · 4 de diciembre de 2026
+Práctica guiada con la crimpadora azul, seis operaciones, comprobación mediante emisor y remoto, feedback tras el diagnóstico y modo de montaje de los dos extremos.

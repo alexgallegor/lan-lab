@@ -14,12 +14,13 @@
   "dependencies": {
     "react": "19.2.8",
     "react-dom": "19.2.8",
+    "three": "https://registry.npmjs.org/three/-/three-0.170.0.tgz",
     "zod": "3.25.76"
   },
   "devDependencies": {
-    "vite": "6.4.6",
-    "typescript": "5.9.3",
     "@types/react": "19.3.0",
-    "@types/react-dom": "19.3.0"
+    "@types/react-dom": "19.3.0",
+    "typescript": "5.9.3",
+    "vite": "6.4.6"
   }
 }
